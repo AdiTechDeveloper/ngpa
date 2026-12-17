@@ -7,9 +7,11 @@ use Endroid\QrCode\Encoding\Encoding;
 use Endroid\QrCode\ErrorCorrectionLevel;
 use Endroid\QrCode\QrCode;
 use Endroid\QrCode\Writer\PngWriter;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
@@ -166,12 +168,6 @@ class NgpaRegistrationController extends Controller
                 ]);
             });
 
-            return redirect()
-                ->route('ngpa.register')
-                ->with('registration_complete', true)
-                ->with('registration_code', $registration->registration_code)
-                ->with('qr_code', $registration->qr_code);
-
         } catch (\Throwable $e) {
             // dd($e->getMessage());
             Log::error('NGPA registration failed: '.$e->getMessage());
@@ -186,6 +182,79 @@ class NgpaRegistrationController extends Controller
                 ->withInput()
                 ->with('error', 'Registration failed. Please try again.');
         }
+
+        $whatsappMessageError = $this->sendRegistrationWhatsAppTemplate($registration);
+
+        return redirect()
+            ->route('ngpa.register')
+            ->with('registration_complete', true)
+            ->with('registration_code', $registration->registration_code)
+            ->with('qr_code', $registration->qr_code)
+            ->with('whatsapp_message_sent', $whatsappMessageError === null)
+            ->with('whatsapp_message_error', $whatsappMessageError);
+    }
+
+    private function sendRegistrationWhatsAppTemplate(NgpaRegistration $registration): ?string
+    {
+        $uid = config('services.whatsapp.uid');
+        $token = config('services.whatsapp.token');
+        $phoneId = config('services.whatsapp.from_phone_number_id');
+
+        if (! $uid || ! $token || ! $phoneId) {
+            Log::error('Mart2Meta WhatsApp configuration is incomplete.', [
+                'registration_id' => $registration->registration_idp,
+            ]);
+
+            return 'WhatsApp is not configured on the server. Please contact the event organizers.';
+        }
+
+        $phoneNumber = '91'.$registration->whatsapp_number;
+        $payload = [
+            'from_phone_number_id' => $phoneId,
+            'phone_number' => $phoneNumber,
+            'template_name' => 'ngpaconreg',
+            'template_language' => 'en_US',
+            'template_media_type' => 'simple',
+            'parameters' => $registration->full_name ?: 'Guest',
+        ];
+
+        try {
+            $apiResponse = Http::withToken($token)
+                ->acceptJson()
+                ->timeout(30)
+                ->post("https://login.mart2meta.com/api/{$uid}/contact/send-template", $payload);
+        } catch (ConnectionException $e) {
+            Log::error('NGPA WhatsApp send failed to connect to Mart2Meta.', [
+                'registration_id' => $registration->registration_idp,
+                'error' => $e->getMessage(),
+            ]);
+
+            return 'Could not connect to the WhatsApp service. Please try again later.';
+        }
+
+        $apiData = $apiResponse->json();
+        $accepted = $apiResponse->successful()
+            && is_array($apiData)
+            && isset($apiData['messages'][0]['message_status'])
+            && $apiData['messages'][0]['message_status'] === 'accepted';
+
+        if (! $accepted) {
+            $providerMessage = is_array($apiData)
+                ? (data_get($apiData, 'message') ?: data_get($apiData, 'error.message'))
+                : null;
+
+            Log::warning('Mart2Meta did not accept the NGPA WhatsApp message.', [
+                'registration_id' => $registration->registration_idp,
+                'http_status' => $apiResponse->status(),
+                'response' => $apiData,
+            ]);
+
+            return is_string($providerMessage) && $providerMessage !== ''
+                ? 'WhatsApp service rejected the message: '.$providerMessage
+                : 'WhatsApp service did not accept the message. Please contact the event organizers.';
+        }
+
+        return null;
     }
 
     public function pincodeLookup(string $pincode)

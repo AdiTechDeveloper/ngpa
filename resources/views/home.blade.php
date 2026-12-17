@@ -41,6 +41,14 @@
                     <h2>Registration Submitted Successfully!</h2>
                     <p>Your Registration Code</p>
                     <div class="code">{{ session('registration_code') }}</div>
+                    @if (session('whatsapp_message_sent'))
+                        <p>The WhatsApp service accepted the confirmation message. Delivery may take a moment.</p>
+                    @else
+                        <p>Your registration is saved, but the WhatsApp message could not be sent.</p>
+                        @if (session('whatsapp_message_error'))
+                            <p>{{ session('whatsapp_message_error') }}</p>
+                        @endif
+                    @endif
 
                     @if (session('qr_code'))
                         <img src="{{ asset(session('qr_code')) }}" alt="Registration QR Code">

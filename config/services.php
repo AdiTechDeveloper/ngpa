@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'whatsapp' => [
+        'token' => env('WHATSAPP_TOKEN'),
+        'from_phone_number_id' => env('WHATSAPP_PHONE_ID'),
+        'uid' => env('WHATSAPP_UID'),
+    ],
+
 ];
