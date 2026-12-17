@@ -78,7 +78,7 @@ class NgpaRegistrationTest extends TestCase
         Http::assertSent(function (ClientRequest $request) {
             return $request->url() === 'https://login.mart2meta.com/api/test-uid/contact/send-template'
                 && $request['phone_number'] === '919624695035'
-                && $request['template_name'] === 'ngpaconreg'
+                && $request['template_name'] === 'ngpareg_success'
                 && $request['template_language'] === 'en_US'
                 && $request['template_media_type'] === 'simple'
                 && $request['parameters'] === 'NGPA WHATSAPP USER';

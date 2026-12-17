@@ -212,7 +212,7 @@ class NgpaRegistrationController extends Controller
         $payload = [
             'from_phone_number_id' => $phoneId,
             'phone_number' => $phoneNumber,
-            'template_name' => 'ngpaconreg',
+            'template_name' => 'ngpareg_success',
             'template_language' => 'en_US',
             'template_media_type' => 'simple',
             'parameters' => $registration->full_name ?: 'Guest',

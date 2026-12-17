@@ -23,7 +23,7 @@ Laravel is accessible, powerful, and provides tools required for large, robust a
 
 ## WhatsApp registration confirmation
 
-After a registration is saved, NGPA sends the `ngpaconreg` Mart2Meta template
+After a registration is saved, NGPA sends the `ngpareg_success` Mart2Meta template
 to the submitted WhatsApp number. Configure `WHATSAPP_TOKEN`, `WHATSAPP_UID`,
 and `WHATSAPP_PHONE_ID` in the NGPA `.env` file. A WhatsApp delivery failure
 does not undo a saved registration and is logged for troubleshooting.
