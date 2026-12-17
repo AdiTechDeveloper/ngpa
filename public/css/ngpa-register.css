@@ -1,0 +1,727 @@
+:root {
+    --primary: #0b5ed7;
+    --primary-dark: #0a4fb5;
+    --bg: #f3f6fb;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --danger: #dc2626;
+    --success: #15803d;
+    --border: #cbd5e1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+
+.field-hint {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.field-hint:empty {
+    display: none;
+}
+
+input[readonly] {
+    background: #f3f4f6;
+    cursor: not-allowed;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.site-header {
+    background: #fff;
+    border-bottom: 4px solid var(--primary);
+    padding: 16px 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.header-inner img {
+    height: 80px;
+    width: auto;
+}
+
+.header-text h1 {
+    margin: 0;
+    font-size: 24px;
+    color: var(--primary);
+}
+
+.header-text p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* Layout */
+main {
+    flex: 1;
+    padding: 24px 16px;
+}
+
+.card {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+    margin: 0 0 20px;
+    font-size: 22px;
+}
+
+/* Alert (used only for a general server error) */
+.alert {
+    padding: 16px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.alert-error {
+    background: #fee2e2;
+    color: var(--danger);
+    border: 1px solid #fca5a5;
+}
+
+/* Success card */
+.success-card {
+    text-align: center;
+    padding: 10px 0;
+}
+
+.success-card .tick {
+    font-size: 56px;
+    color: var(--success);
+}
+
+.success-card h2 {
+    color: var(--success);
+}
+
+.success-card .code {
+    display: inline-block;
+    margin: 10px 0 16px;
+    padding: 10px 24px;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    background: #eff6ff;
+    color: var(--primary);
+    border: 2px dashed var(--primary);
+    border-radius: 12px;
+}
+
+.success-card img {
+    width: 220px;
+    height: 220px;
+    display: block;
+    margin: 0 auto 14px;
+}
+
+.success-card p {
+    margin: 6px 0;
+    color: var(--muted);
+}
+
+/* Form */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 15px;
+}
+
+label .req {
+    color: var(--danger);
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 14px;
+    font-size: 17px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(11, 94, 215, 0.2);
+}
+
+.is-invalid {
+    border-color: var(--danger);
+}
+
+.field-error {
+    color: var(--danger);
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+/* Fee box */
+.fee-box {
+    margin-top: 26px;
+    background: #eff6ff;
+    border: 2px dashed var(--primary);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.fee-box .fee {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.fee-box .title{
+    font-weight: 700;
+}
+
+.fee-box h3 {
+    margin: 12px 0 8px;
+    font-size: 17px;
+}
+
+.fee-box ul {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.fee-box li {
+    margin-bottom: 6px;
+}
+
+/* Payment box */
+.payment-box {
+    margin-top: 26px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+     text-align: center;
+}
+
+.payment-box h3 {
+    margin: 0 0 6px;
+    font-size: 19px;
+}
+
+.payment-box .hint {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.upi-qr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.upi-qr img {
+    display: block;
+    width: 260px;
+    max-width: 100%;
+    height: auto;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    background: #fff;
+}
+.upi-qr .btn-download {
+    display: block;
+    width: 260px;
+    max-width: 100%;
+    margin-top: 14px;
+    text-align: center;
+}
+
+.upi-qr .amount {
+    margin-top: 14px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* Buttons */
+.btn-submit {
+    margin-top: 26px;
+    width: 100%;
+    min-height: 60px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--primary);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-submit:hover,
+.btn-submit:active {
+    background: var(--primary-dark);
+}
+
+.btn-submit:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    display: inline-block;
+    margin-top: 10px;
+    min-height: 52px;
+    line-height: 52px;
+    padding: 0 28px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--primary);
+    border-radius: 12px;
+    text-decoration: none;
+}
+
+/* Footer */
+.site-footer {
+    background: #111827;
+    color: #d1d5db;
+    text-align: center;
+    padding: 18px 16px;
+    font-size: 15px;
+}
+
+.site-footer a {
+    color: #60a5fa;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .header-inner img {
+        height: 70px;
+    }
+
+    .card {
+        padding: 20px 16px;
+    }
+}
+
+/* Pay button (phone) and QR code (desktop) */
+.btn-pay {
+    display: block;
+    width: 100%;
+    min-height: 60px;
+    line-height: 60px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--success);
+    border-radius: 12px;
+    text-decoration: none;
+}
+
+.btn-pay:active {
+    background: #116b34;
+}
+
+/* Default (desktop): QR only */
+.pay-mobile {
+    display: none;
+}
+
+.pay-desktop {
+    display: block;
+}
+
+/* Phones and touch devices: button only, no QR */
+@media (max-width: 700px), (hover: none) and (pointer: coarse) {
+    .pay-mobile {
+        display: block;
+    }
+
+    .pay-desktop {
+        display: none;
+    }
+}
+
+
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.header-logos img {
+    max-width: 300px;
+    height: auto;
+    object-fit: contain;
+}
+
+.header-text {
+    flex: 1;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .header-inner {
+        flex-direction: column;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .header-logos {
+        display: flex;
+        justify-content: center;
+    }
+
+    .header-logos img {
+        max-width: 250px;
+    }
+
+    .header-text {
+        width: 100%;
+        text-align: center;
+    }
+
+    .header-text h1 {
+        font-size: 22px;
+        margin: 0 0 5px;
+    }
+
+    .header-text p {
+        font-size: 13px;
+        margin: 0;
+    }
+}
+
+
+/* Capital letters for name and hospital name */
+.uppercase {
+    text-transform: uppercase;
+}
+
+.uppercase::placeholder {
+    text-transform: uppercase;
+}
+
+/* Save QR button */
+.btn-download {
+    display: inline-block;
+    margin-top: 12px;
+    min-height: 52px;
+    line-height: 52px;
+    padding: 0 28px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--primary);
+    border-radius: 12px;
+    text-decoration: none;
+}
+
+/* Bank details */
+.bank-details {
+    margin-top: 22px;
+    padding: 16px;
+    text-align: left;
+    background: #f9fafb;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.bank-title {
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.bank-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding: 6px 0;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 15px;
+}
+
+.bank-row:last-child {
+    border-bottom: none;
+}
+
+.bank-row span {
+    color: var(--muted);
+}
+
+.bank-row strong {
+    word-break: break-all;
+}
+
+/* Bank details: stack the label and the value on small screens */
+@media (max-width: 500px) {
+    .bank-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+
+/* Payment screenshot */
+.proof-box {
+    margin-top: 22px;
+    padding: 16px;
+    text-align: left;
+    border: 2px dashed var(--primary);
+    border-radius: 12px;
+    background: #eff6ff;
+}
+
+.proof-box .hint {
+    margin-bottom: 12px;
+}
+
+.proof-box input[type="file"] {
+    background: #fff;
+}
+
+.screenshot-preview img {
+    display: block;
+    max-width: 220px;
+    max-height: 260px;
+    margin-top: 12px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+}
+
+.file-error {
+    display: block;
+    margin-top: 6px;
+    color: var(--danger);
+    font-size: 14px;
+}
+
+.submit-hint {
+    margin: 10px 0 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.upi-pay-btn {
+    display: none;
+    width: 100%;
+    max-width: 350px;
+    margin: 18px auto;
+    padding: 15px;
+    background: #16834a;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    font-weight: 700;
+    font-size: 16px;
+    border-radius: 8px;
+}
+
+.upi-mobile-hint {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .upi-pay-btn {
+        display: block;
+    }
+
+    .upi-mobile-hint {
+        display: block;
+    }
+
+    .upi-desktop-hint {
+        display: none;
+    }
+}
+
+/* Hide mobile button on desktop */
+.upi-pay-btn {
+    display: none;
+}
+
+/* Desktop message */
+.upi-desktop-hint {
+    display: block;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+/* Mobile view */
+@media (max-width: 768px) {
+
+    .upi-pay-btn {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 18px auto;
+        padding: 15px;
+        background: #16834a;
+        color: #fff;
+        text-decoration: none;
+        text-align: center;
+        font-size: 16px;
+        font-weight: 700;
+        border-radius: 8px;
+    }
+
+    .upi-desktop-hint {
+        display: none;
+    }
+}
+
+
+.upi-pay-btn {
+    display: none;
+}
+
+.upi-desktop-hint {
+    display: block;
+    text-align: center;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+/* Popup */
+.upi-modal[hidden] {
+    display: none !important;
+}
+
+.upi-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.upi-modal-content {
+    position: relative;
+    background: #fff;
+    width: 100%;
+    max-width: 350px;
+    padding: 25px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.upi-close {
+    position: absolute;
+    right: 12px;
+    top: 8px;
+    border: none;
+    background: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.upi-app-option {
+    display: block;
+    padding: 14px;
+    margin-top: 12px;
+    background: #16834a;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+
+    .upi-pay-btn {
+        display: block;
+        width: 100%;
+        padding: 16px;
+        margin-top: 18px;
+        background: #16834a;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .upi-desktop-hint {
+        display: none;
+    }
+}
